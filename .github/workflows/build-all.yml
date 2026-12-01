@@ -82,7 +82,7 @@ jobs:
             cp build/app/outputs/apk/sideload/debug/app-sideload-debug.apk dist/openvalut-android-sideload-debug.apk
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openvalut-android
           path: openvalut/dist/
@@ -132,7 +132,7 @@ jobs:
           cp "openvalut_${VERSION}_amd64.deb" openvalut/dist/
           tar -czf openvalut/dist/openvalut-linux.tar.gz -C openvalut/build/linux/x64/release bundle
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openvalut-linux
           path: openvalut/dist/
@@ -163,7 +163,7 @@ jobs:
           flutter build windows --release -t lib/env/custom_desktop.dart
           Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath dist\openvalut-windows.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openvalut-windows
           path: openvalut/dist/
@@ -202,7 +202,7 @@ jobs:
           flutter build macos --release -t lib/env/custom_desktop.dart
           ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/openvalut.app dist/openvalut-macos.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openvalut-macos
           path: openvalut/dist/
